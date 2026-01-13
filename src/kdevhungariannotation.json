@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Description": "kdevhungariannotation",
+        "Name": "kdevhungariannotation"
+    },
+    "X-KDevelop-Category": "Global",
+    "X-KDevelop-Mode": "GUI"
+}
