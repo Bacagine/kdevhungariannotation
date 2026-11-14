@@ -1,0 +1,10 @@
+[Desktop Entry]
+Encoding=UTF-8
+Type=Service
+Name=Hungarian Notation
+Comment=Checks Hungarian notation in C/C++ files
+X-KDE-Library=kdevhungariannotation
+X-KDevelop-Version=5
+X-KDevelop-Category=Global
+X-KDevelop-Mode=GUI
+X-KDevelop-LoadMode=Always

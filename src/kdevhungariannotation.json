@@ -1,7 +1,18 @@
 {
     "KPlugin": {
-        "Description": "kdevhungariannotation",
-        "Name": "kdevhungariannotation"
+        "Id": "kdevhungariannotation",
+        "Name": "Hungarian Notation",
+        "Description": "Checks Hungarian notation in C/C++ source files and reports warnings for declarations that do not follow the expected prefix convention.",
+        "Authors": [
+            {
+                "Name": "Gustavo Bacagine",
+                "Email": "gustavo.bacagine@protonmail.com"
+            }
+        ],
+        "License": "GPL",
+        "Version": "0.1",
+        "Website": "https://github.com/Bacagine/Bacagine",
+        "EnabledByDefault": true
     },
     "X-KDevelop-Category": "Global",
     "X-KDevelop-Mode": "GUI"

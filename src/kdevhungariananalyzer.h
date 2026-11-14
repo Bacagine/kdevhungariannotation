@@ -1,7 +1,7 @@
 /**
- * @file hungariananalyzer.h
+ * @file kdevhungariananalyzer.h
  *
- * @brief Hungarian Notation Check
+ * @brief Hungarian Notation Analyzer
  *
  * @author Gustavo Bacagine <gustavo.bacagine@protonmail.com>
  *
@@ -11,34 +11,36 @@
 #pragma once
 
 #include <interfaces/iplugin.h>
-#include <interfaces/iproject.h>
-#include <interfaces/idocument.h>
+#include <language/duchain/duchainlock.h>
+#include <language/duchain/topducontext.h>
+#include <language/editor/documentrange.h>
 
 /**
  * @class HungarianAnalyzer
- * @brief Hungarian Notation Analyzer
+ * @brief Walks the DUChain of an open document, validates every variable and
+ *        function declaration against Hungarian notation rules, and attaches
+ *        Warning problems to the top-level context so KDevelop's problem
+ *        reporter shows them inline.
+ *
+ * analyze() must be called from DUChain::updateReady — at that point the
+ * top context is fully built and no extra lock is needed to access it.
  */
 class HungarianAnalyzer {
 public:
-
-  /**
-   * @brief Contructor
-   * @param plugin ...
-   */
   explicit HungarianAnalyzer(KDevelop::IPlugin* plugin);
 
   /**
-   * @brief analyze the document variables notation
+   * @brief Run analysis on an already-parsed context.
    *
-   * @param doc pointer to document
+   * Called from DUChain::updateReady.  The DUChain write-lock is NOT held
+   * when this is called, but the context is guaranteed to be fully built.
+   *
+   * @param url        URL of the file that was (re-)parsed.
+   * @param topContext The freshly built top-level DUChain context.
    */
-  void analyze(KDevelop::IDocument* doc);
+  void analyze(const KDevelop::IndexedString& url,
+               const KDevelop::ReferencedTopDUContext& topContext);
 
 private:
-
-  /**
-   * @var plugin
-   * @brief ...
-   */
-  KDevelop::IPlugin* plugin;
+  KDevelop::IPlugin* m_plugin;
 };
